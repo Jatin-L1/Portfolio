@@ -1,0 +1,23 @@
+---
+const services = [
+  { title: "Backend architecture", description: "Spring Boot APIs, job queues, and distributed services." },
+  { title: "Real-time web apps", description: "Next.js interfaces with live updates over WebSockets or SSE." },
+  { title: "Performance & integrations", description: "Query tuning, caching, and third-party API integrations." },
+];
+---
+<section id="freelance" class="freelance-section wrap" aria-labelledby="freelance-title">
+  <div class="freelance-layout">
+    <div class="freelance-intro">
+      <h2 id="freelance-title">Work <em>together.</em></h2>
+      <div class="freelance-actions">
+        <a class="btn-primary" href="#contact">Discuss a project <span aria-hidden="true">↘</span></a>
+        <a class="text-link" href="https://www.fiverr.com/jatin_01_03" target="_blank" rel="noopener noreferrer">Fiverr <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <dl class="freelance-offerings">
+      {services.map(({ title, description }) => (
+        <div><dt>{title}</dt><dd>{description}</dd></div>
+      ))}
+    </dl>
+  </div>
+</section>

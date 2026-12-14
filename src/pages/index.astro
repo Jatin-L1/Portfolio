@@ -1,0 +1,51 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import Metadata from "../components/Metadata.astro";
+import "../styles/portfolio.css";
+import "../styles/ink.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import About from "../components/About.astro";
+import Skills from "../components/Skills.astro";
+import Projects from "../components/Projects.astro";
+import Services from "../components/Services.astro";
+import Experience from "../components/Experience.astro";
+import Contact from "../components/Contact.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<Metadata />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#171716" media="(prefers-color-scheme: dark)"/>
+<script is:inline>
+(function(){
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+  } catch(e) {
+    document.documentElement.dataset.theme = 'light';
+  }
+})();
+</script>
+{Boolean(import.meta.env.VERCEL) && <Analytics />}
+</head>
+<body id="top">
+  <div class="portfolio">
+    <SiteHeader />
+    <main id="main">
+      <About />
+      <Projects />
+      <Skills />
+      <Experience />
+      <Services />
+      <Contact />
+    </main>
+    <SiteFooter />
+  </div>
+  <script>
+    import "../scripts/portfolio.js";
+  </script>
+</body>
+</html>

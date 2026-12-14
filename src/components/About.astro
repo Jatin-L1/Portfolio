@@ -1,0 +1,51 @@
+<section id="about" class="about-section">
+  <div class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span aria-hidden="true"></span>Software engineer</p>
+      <h1 class="hero-title"><span>Jatin</span>{' '}<span>Sharma<i>.</i></span><canvas data-ink="orbit" aria-hidden="true"></canvas></h1>
+      <div class="hero-summary">
+        <p class="hero-lead">I build distributed systems and real-time software.</p>
+        <a class="hero-work-link" href="#projects"><span aria-hidden="true">↘</span> Explore selected work</a>
+      </div>
+      <p class="hero-status">Incoming AI Intern at EPAM <span>Starts Jan 5</span></p>
+    </div>
+    <div class="hero-stage">
+      <svg class="hero-etching" aria-hidden="true" viewBox="0 0 700 800" preserveAspectRatio="xMidYMid slice" fill="none">
+        {Array.from({length: 64}, (_, i) => (
+          <path stroke={i % 16 === 0 ? '#ffdf48' : 'currentColor'}
+            d={`M-100 ${880 - 12*i} C${410-7*i} ${380-13*i} ${205+9*i} ${1120-6*i} 820 ${480-13*i}`} />
+        ))}
+      </svg>
+      <a href="#biography" class="hero-portrait-link" aria-label="About Jatin Sharma">
+        <img class="hero-portrait-front" alt="" src="/assets/jatin-bw.jpg" width="576" height="1024" fetchpriority="high" />
+      </a>
+      <svg class="hero-photo-mark" aria-hidden="true" viewBox="0 0 212 112" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" d="M23 36Q13 34 41 28Q86 18 112 22 M82 19C74 45 49 104 19 99C-15 94 42 69 87 56C101 45 83 45 75 60Q68 75 94 50Q84 73 110 48Q135 10 117 31C108 42 88 86 138 47C127 65 139 61 158 44L151 56Q170 35 169 46C167 59 185 49 203 37 M97 43Q116 38 151 36 M144 35L146 32"/>
+        <path pathLength="1" d="M52 86Q108 64 201 59Q146 65 112 76" stroke-width="2.3"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="biography" class="biography wrap">
+    <div class="bio-introduction sc-flow-item">
+      <h2>Hi, I’m<br />Jatin<span>.</span></h2>
+      <p class="bio-lead">I like figuring out what happens after you click. Which job runs first? How does a change reach your teammate’s screen? Can a nearby server answer faster?</p>
+      <a href="#experience" class="bio-link">My experience <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="bio-portrait" id="portraitLanding">
+      <img alt="Jatin Sharma" src="/assets/jatin-color.jpg" width="768" height="1024" loading="lazy" decoding="async" />
+    </figure>
+    <dl class="bio-facts sc-flow-item sc-delay-1">
+      <div><dt>Next</dt><dd>AI Intern at EPAM<br />Starts January 5, 2027</dd></div>
+      <div><dt>Education</dt><dd>Computer Science<br />Chitkara University</dd></div>
+      <div><dt>Interests</dt><dd>Distributed systems<br />Applied AI</dd></div>
+    </dl>
+  </div>
+
+  <div class="portrait-flight" id="portraitFlight" aria-hidden="true">
+    <div class="hero-portrait-turn">
+      <img class="hero-portrait-front" alt="" src="/assets/jatin-bw.jpg" width="576" height="1024" />
+      <img class="hero-portrait-back" alt="" src="/assets/jatin-color.jpg" width="768" height="1024" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+const areas = [
+  {
+    title: "Backend systems",
+    note: "Concurrent workers, REST APIs and microservices",
+    tools: ["Java 21", "Spring Boot 3", "Node.js", "Express.js", "Server-Sent Events"],
+  },
+  {
+    title: "Interfaces",
+    note: "Live dashboards and collaborative workspaces",
+    tools: ["TypeScript", "JavaScript", "Next.js", "React", "WebSockets", "React Flow", "Tailwind CSS", "HTML & CSS"],
+  },
+  {
+    title: "Data & deployment",
+    note: "Storage, containers and continuous delivery",
+    tools: ["MySQL", "MongoDB", "Docker", "AWS EC2 & S3", "GitHub Actions", "Postman"],
+  },
+];
+---
+<section id="skills" class="skills-section">
+  <div class="wrap">
+    <h2 class="sc-flow-item">My <em>stack.</em></h2>
+    <div class="stack-index">
+      {areas.map(({ title, note, tools }, index) => (
+        <article class="stack-row sc-flow-item">
+          <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+            {Array.from({length: 9}, (_, i) => (
+              <g style={`--layer:${i-4}`}>
+                {index === 0 && <path transform={`translate(0 ${i*5})`} fill={i === 8 ? '#ffdf48' : 'var(--sc-canvas)'} d="M7 30L50 9 93 30 50 51Z" />}
+                {index === 1 && <ellipse transform={`rotate(${i*20} 50 50)`} cx="50" cy="50" rx="21" ry="42" />}
+                {index === 2 && <ellipse cx="50" cy={76-i*6.5} rx="36" ry="15" fill={i===8 ? '#ffdf48' : 'var(--sc-canvas)'} />}
+              </g>
+            ))}
+            {index === 1 && <circle cx="50" cy="50" r="12" fill="#ffdf48"/>}
+          </svg>
+          <div><h3>{title}</h3><p>{note}</p></div>
+          <ul role="list">
+            {tools.map((tool) => <li>{tool}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

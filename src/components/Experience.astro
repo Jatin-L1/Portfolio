@@ -1,0 +1,69 @@
+---
+const milestones = [
+  {
+    role: "Technical Head",
+    organization: "Bits & Bytes Society · Chitkara University",
+    date: "2025–2026",
+    highlight: "8 developers",
+    description: "Led an eight-person development team, oversaw feature delivery, and conducted more than 30 code reviews.",
+  },
+  {
+    role: "Research Scholar",
+    organization: "Chitkara University",
+    date: "2024–Present",
+    highlight: "18+ papers",
+    description: "Designed and validated experiments and published 18+ papers in national and international journals.",
+  },
+  {
+    role: "B.E. Computer Science",
+    organization: "Chitkara University",
+    date: "2023–2027",
+    highlight: "8.89 / 10 CGPA",
+    description: "Placed first at HackIndia 2025 and HackWartz, and finished in the top 5% at HackRx 2025.",
+  },
+  {
+    role: "Competitive Programming",
+    organization: "LeetCode & Contests",
+    date: "",
+    highlight: "1,000+ solved",
+    description: "Solved more than 1,000 problems, with a focus on Java, graphs, trees, and dynamic programming.",
+  },
+];
+---
+<section id="experience" class="experience-section wrap" aria-labelledby="experience-title">
+  <h2 id="experience-title" class="sc-flow-item">Experience.</h2>
+  <div class="career-layout">
+    <article class="career-feature sc-flow-item">
+      <header>
+        <span><i aria-hidden="true"></i> Upcoming</span>
+        <time datetime="2027-01-05">Starts Jan 5, 2027</time>
+      </header>
+      <div class="career-employer" aria-hidden="true">EPAM<svg viewBox="0 0 160 200" fill="none">
+        {Array.from({length: 22}, (_, i) => <path d={`M${90-i*9} -15L${181-i*7} 100 ${90-i*9} 215`} stroke={i%7===0 ? '#ffdf48' : '#f7f8f474'}/>)}
+      </svg></div>
+      <div class="career-feature-copy">
+        <p>EPAM Systems · Global Delivery</p>
+        <h3>Incoming AI Intern</h3>
+        <p>I’ll be working on AI tools for software development.</p>
+      </div>
+    </article>
+    <div class="career-history">
+      {milestones.map(({ role, organization, date, highlight, description }) => (
+        <details class="career-entry" name="career-history">
+          <summary>
+            <span class="career-entry-main">
+              <span class="career-entry-role">{role}</span>
+              <span class="career-entry-org">{organization}</span>
+            </span>
+            <span class="career-entry-meta">
+              {date && <span class="career-entry-date">{date}</span>}
+              <span class="career-entry-highlight">{highlight}</span>
+            </span>
+            <span class="career-entry-toggle" aria-hidden="true"></span>
+          </summary>
+          <p>{description}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

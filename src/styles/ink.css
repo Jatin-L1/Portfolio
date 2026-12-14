@@ -1,0 +1,50 @@
+.ink-toggle[hidden], .ink-toggle .play, .ink-toggle.paused .pause { display: none; }
+.ink-toggle.paused .play { display: block; }
+.ink-toggle:hover svg { color: var(--accent-ink); }
+canvas[data-ink] { display: block; pointer-events: none; }
+.hero-title { position: relative; }
+[data-ink="orbit"] {
+  position: absolute;
+  width: 1.36em;
+  height: 1.3em;
+  top: -.22em;
+  right: -.018em;
+}
+.work-section { padding-top: 0; }
+[data-ink="wave"], [data-ink="outro"] { width: 100%; height: clamp(130px, 18vw, 340px); }
+[data-ink="wave"] { margin-bottom: clamp(16px, 2.5vw, 40px); }
+.contact-section { padding-bottom: 0; }
+[data-ink="outro"] { height: clamp(96px, 12vw, 220px); margin-top: clamp(25px, 4vw, 72px); }
+@media (max-width: 720px) {
+  [data-ink="orbit"] { right: -.42em; width: 1.5em; height: 1.35em; top: -.25em; }
+  .header-actions { gap: 2px; }
+  .nav-menu-trigger { margin-left: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-ink="orbit"] { animation: unfold .95s .12s var(--ease) both; }
+  @keyframes unfold { from { opacity: 0; transform: scale(.6) rotate(-35deg); } }
+  .motion-ready .work-heading h2 { transform: none; opacity: 1; }
+  .work-heading h2 > * { display: inline-block; }
+  .work-heading .sc-visible > * { animation: title-rise .88s var(--ease) both; }
+  .work-heading .sc-visible em { animation-delay: .1s; }
+  @keyframes title-rise {
+    from { transform: translateY(.4em) rotate(3deg); clip-path: inset(0 -20% 100%); }
+    to { transform: none; clip-path: inset(-30% -20% -40%); }
+  }
+  .work-slide.is-current { animation: reveal-plate .62s var(--ease) both; }
+  @keyframes reveal-plate {
+    from { clip-path: inset(0 0 100%); }
+    to { clip-path: inset(0); }
+  }
+  @supports (animation-timeline: view()) {
+    .work-entry-copy { --timeline: view(); animation: page-in linear both; animation-timeline: var(--timeline); animation-range: entry 0% entry 55%; }
+    @keyframes page-in { from { transform: translateY(34px); opacity: .5; } }
+    .site-header::after {
+      content: ""; position: absolute; inset: auto 0 -2px; height: 3px;
+      background: #ffdf48; transform-origin: left; animation: read-page linear;
+      --timeline: scroll(root);
+      animation-timeline: var(--timeline);
+    }
+    @keyframes read-page { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}

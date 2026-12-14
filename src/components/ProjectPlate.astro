@@ -1,0 +1,111 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  photo?: string;
+  alt?: string;
+}
+const { id, name, photo, alt } = Astro.props;
+const workers = [[135, 119], [545, 119], [135, 307], [545, 307]];
+const nodes = [
+  { x: 110, y: 223, label: 'Router', layers: 1 },
+  { x: 340, y: 128, label: 'Edge A', layers: 2 },
+  { x: 340, y: 324, label: 'Edge B', layers: 2 },
+  { x: 570, y: 223, label: 'Origin', layers: 4 },
+];
+---
+<figure class="work-media" data-plate={id}>
+  <div class="plate-art">
+    <svg class="plate-illustration" viewBox="0 0 680 390" role="img" aria-label={
+      id === 'pulseq' ? 'A priority queue distributes tasks among four workers' :
+      id === 'jaro' ? 'Moving a task updates both connected Kanban boards' :
+      'A request goes to the nearest edge cache and on to the origin on a cache miss'
+    } stroke="#191b1f" fill="none" stroke-width="2" stroke-linejoin="round">
+      <defs>
+        <g id={id + '-unit'}>
+          <path fill="#191b1f" d="M-62 0 0-31 62 0V21L0 52 -62 21Z"/>
+          <path fill="#c3c5be" d="M0 31 62 0V21L0 52Z"/>
+          <path fill="currentColor" d="M-62 0 0-31 62 0 0 31Z"/>
+          <path d="M-51 16l7 3.5m6 3 7 3.5" stroke="#ffdf48" stroke-width="3"/>
+          <path d="M13 35l36-18"/>
+        </g>
+      </defs>
+      {id === 'pulseq' && <>
+        {workers.map(([x, y], i) => (
+          <g>
+            <path d={`M340 213L${x} ${y}`} stroke-width="3"/>
+            <g style={`--x:${x - 340}px;--y:${y - 213}px;--wait:${i * 360}ms`} class="job">
+              <path d="M324 213l16-8 16 8-16 8Z" fill="#ffdf48"/>
+            </g>
+            <g transform={`translate(${x} ${y-20})`}>
+              <use href="#pulseq-unit"/>
+              <text transform="matrix(1 -.5 1 .5 0 7)" class="unit-number">0{i+1}</text>
+            </g>
+          </g>
+        ))}
+        <g transform="translate(340 189)">
+          <use href="#pulseq-unit" color="#ffdf48" />
+          {[0,1,2,3].map(i => (
+            <g transform={`translate(0 ${-24-i*22})`}>
+              <g class="queue-layer" style={`--wait:${i*75}ms`}>
+                <path d="M-63 0L0-31 63 0V6L0 37 -63 6Z" fill="#191b1f"/>
+                <path d="M-63 0L0-31 63 0 0 31Z" fill={i === 3 ? '#ffdf48' : '#fff'}/>
+                <path d="M-28 4L7-13M-16 10L19-7M-4 16L15 7"/>
+              </g>
+            </g>
+          ))}
+        </g>
+      </>}
+      {id === 'jaro' && <>
+        {[0,1].map(i => (
+          <g transform={i ? 'translate(327 183) skewY(-13)' : 'translate(48 111) skewY(-13)'}>
+            <g class="board">
+              <rect x="-8" y="7" width="304" height="182" rx="9" fill="#191b1f"/>
+              <rect width="304" height="182" rx="9" fill="#fafbf8"/>
+              <path d="M0 30H304M104 40V168M200 40V168" stroke-width="1.5"/>
+              <circle cx="16" cy="15" r="4" fill="#ffdf48"/>
+              <path d="M30 15H71M254 15H288" stroke-width="4"/>
+              {[0,1,2].map(col => (
+                <g transform={`translate(${15+96*col} 45)`}>
+                  <path d="M0 0H36" stroke-width="4"/>
+                  <rect y="14" width="81" height="42" rx="4" fill="#e4e5df"/>
+                  <path d="M9 28H60M9 38H44"/>
+                </g>
+              ))}
+              <rect x="15" y="109" width="81" height="47" rx="4" fill="#191b1f"/>
+              <path d="M25 123H76M25 133H61" stroke="#f7f8f4"/>
+              <g class:list={['sync-card', { 'second-card': i }]}>
+                <rect x="110" y="112" width="81" height="47" rx="4" fill="#191b1f"/>
+                <rect x="113" y="108" width="81" height="47" rx="4" fill="#ffdf48"/>
+                <path d="M123 122H174M123 132H153"/>
+                <path d="M171 137L181 164 186 153 197 149Z" fill="#f7f8f4"/>
+              </g>
+            </g>
+          </g>
+        ))}
+      </>}
+      {id === 'cdn' && <>
+        <path d="M110 223L340 324 570 223" stroke-dasharray="5 7" stroke-opacity=".45"/>
+        <path class="origin-wire" d="M340 128L570 223" />
+        <path d="M110 223L340 128" stroke-width="4"/>
+        <circle class="packet" cx="110" cy="223" r="9" fill="#ffdf48"/>
+        <circle class="packet packet-origin" cx="340" cy="128" r="9" fill="#ffdf48"/>
+        {nodes.map(({ x, y, label, layers }, node) => (
+          <g transform={`translate(${x} ${y})`}>
+            {Array.from({length:layers}, (_, i) => (
+              <use href="#cdn-unit" y={-21-i*22} color={node===1 && i===layers-1 ? '#ffdf48' : undefined}/>
+            ))}
+            <text y="59">{label}</text>
+          </g>
+        ))}
+      </>}
+    </svg>
+    {photo && <img src={photo} alt={alt} width="1024" height="493" loading="lazy" decoding="async" />}
+  </div>
+  <figcaption>
+    <span aria-live="polite">{id === 'pulseq' ? 'Four workers' : id === 'jaro' ? 'Board sync' : 'Cache hit'}</span>
+    <button type="button" class="plate-switch" data-name={name}>
+      <span>{photo ? 'Show interface' : 'Simulate miss'}</span> <span aria-hidden="true">↗</span>
+    </button>
+  </figcaption>
+</figure>

@@ -1,0 +1,52 @@
+---
+import roman from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import italic from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import { work, projects } from '../data/projects.js';
+
+const { project } = Astro.props;
+const url = (path = '/') => new URL(path, Astro.site).href;
+const canonical = url(Astro.url.pathname);
+const title = project
+  ? `${project.name} — ${project.type} | Jatin Sharma`
+  : 'Jatin Sharma — Software Engineer | Distributed Systems & Applied AI';
+const description = project
+  ? `${project.name} by Jatin Sharma. ${project.summary}`
+  : 'Jatin Sharma is a software engineer, computer science student at Chitkara University and incoming AI intern at EPAM. Explore his distributed systems projects.';
+const person = {
+  '@type': 'Person', '@id': url('/#jatin-sharma'), name: 'Jatin Sharma',
+  url: url(), image: url('/assets/jatin-color.jpg'), jobTitle: 'Software Engineer',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Chitkara University' },
+  knowsAbout: ['Distributed systems', 'Applied AI', 'Java', 'TypeScript', 'Real-time software'],
+  sameAs: ['https://github.com/Jatin-L1', 'https://www.linkedin.com/in/jatin-sharma-391830283/', 'https://www.fiverr.com/jatin_01_03']
+};
+const site = { '@type': 'WebSite', '@id': url('/#website'), name: 'Jatin Sharma', url: url(), author: { '@id': person['@id'] } };
+const page = {
+  '@type': project ? 'TechArticle' : 'ProfilePage', '@id': canonical + '#page',
+  url: canonical, name: title, description, isPartOf: { '@id': site['@id'] },
+  ...(project ? {
+    headline: title, author: { '@id': person['@id'] },
+    about: { '@type': 'SoftwareSourceCode', name: project.name, codeRepository: projects[project.id].github },
+  } : {
+    mainEntity: { '@id': person['@id'] },
+    hasPart: work.map(({id, name}) => ({ '@type': 'TechArticle', name, url: url('/work/' + id + '/') }))
+  })
+};
+const graph = { '@context': 'https://schema.org', '@graph': [site, person, page] };
+const shareImage = url(project?.photo || '/assets/jatin-color.jpg');
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content="Jatin Sharma" />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href={roman} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={italic} as="font" type="font/woff2" crossorigin />
+<meta property="og:site_name" content="Jatin Sharma" />
+<meta property="og:type" content={project ? 'article' : 'profile'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={shareImage} />
+<meta property="og:image:alt" content={project?.alt || 'Jatin Sharma'} />
+<meta name="twitter:card" content={project?.photo ? 'summary_large_image' : 'summary'} />
+<script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
